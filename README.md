@@ -1,4 +1,4 @@
-# Generalization of Diffusion Models
+# NEURIPS 2025 | Generalization of Diffusion Models
 
 Code release for our NeurIPS 2025 paper:
 - OpenReview: https://openreview.net/forum?id=N4OFsehhi7
