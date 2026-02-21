@@ -1,0 +1,69 @@
+seed: 0
+method: diffusion
+
+run:
+  id: 0
+  steps: 100
+  eval_freq: 50
+  checkpoint_freq: 50
+  progress: true
+  fp16: false
+  load_dataset_to_gpu: false
+
+data:
+  dataset: gmm_2
+  n_samples: 2048
+  d: 2
+  std: 0.2
+  theta: 2.0
+  normalize: false
+  between_minus_1_1: false
+  quantile_cutoff: 1.0
+  random_means: false
+
+optim:
+  optimizer: adamw
+  lr: 0.001
+  momentum: 0.0
+  temperature: 1.0
+  schedule: null
+  lr_step_size: 10000
+  lr_gamma: 0.5
+  lr_steps: 10000
+
+training:
+  batch_size: 256
+  num_workers: 0
+  diffusion:
+    ema_rates: [0.999]
+    grad_clip: null
+    refresh_data: false
+
+eval:
+  data_to_generate: 512
+  real_data: 512
+  batch_size: 512
+  diffusion:
+    reverse_steps: 64
+    deterministic: false
+    clip_denoised: false
+    epsilon: 0.0001
+    ei_integrator: false
+
+model:
+  architecture: mlp
+  mlp:
+    nblocks: 2
+    nunits: 64
+    skip_connection: true
+    layer_norm: true
+    dropout_rate: 0.0
+    time_emb_size: 32
+
+diffusion:
+  T: 1.0
+  process_type: VP
+  schedule: cosine
+  rescale_timesteps: true
+  learn_variance: false
+  conditional: false
